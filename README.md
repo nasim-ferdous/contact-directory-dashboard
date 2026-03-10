@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+Contact Directory Dashboard
 
-## Getting Started
+A responsive, high-performance contact directory built with Next.js 14, TanStack Query v5, and shadcn/ui. This project demonstrates modern frontend patterns including server/client component separation, efficient server-state caching, and mobile-first responsive design.
 
-First, run the development server:
+🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Full CRUD Operations: Create, Read, and Delete contacts (simulated via JSONPlaceholder API).
+
+- Adaptive UI: Automatically switches between a shadcn Table for desktop and a Card-based layout for mobile devices.
+
+- Server State Management: Utilizes TanStack Query (v5) for caching, loading states, and automatic re-fetching.
+
+- Professional Styling: Dark-themed UI using "Deep Charcoal" and "Electric Blue" with Tailwind CSS.
+
+- Feedback System: Real-time notifications using Sonner for successful/failed actions.
+
+.
+
+🛠️ Technical Stack
+
+- Framework: Next.js 14 (App Router)
+
+- State Management: TanStack Query v5 (React Query)
+
+- Styling: Tailwind CSS
+
+- UI Components: shadcn/ui
+
+- Icons: Lucide React
+
+- HTTP Client: Axios
+
+📂 Project Structure
+
+```text
+src/
+├── app/                  # App Router: Layouts and the main page.js
+├── components/
+│   ├── dashboard/        # Main dashboard layout and view-switching logic
+│   ├── contactModal/     # Feature-specific components (Form/Dialog logic)
+│   ├── loading/          # Skeleton loaders for better UX
+│   ├── providers/        # Context providers (QueryClientProvider)
+│   └── ui/               # Reusable shadcn/ui components (Table, Button, etc.)
+├── hooks/                # Custom hooks (Encapsulating TanStack Query logic)
+└── lib/                  # Shared utilities (cn helper)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🧠 Thought Process & Architecture
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Separation of Concerns
+   I moved the data fetching logic into a custom hook (useContacts.js). This keeps the UI components clean and ensures that the dashboard only cares about how to render the data, while the hook manages how to get the data.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Client vs. Server Components
+   The root layout and initial page structure are kept as Server Components for performance. Interactive elements like the ContactModal and the Dashboard table/list are Client Components to handle state and TanStack Query hooks.
 
-## Learn More
+3. Responsive Strategy
+   Instead of simply shrinking the table for mobile—which creates horizontal scrolling issues—I implemented a "Layout Switcher." On mobile (< 768px), the app renders high-quality cards, ensuring the interface remains functional and professional on any device.
 
-To learn more about Next.js, take a look at the following resources:
+4. Toast Notifications with Sonner
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- I chose Sonner over the standard shadcn toast component for several key reasons:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Superior DX (Developer Experience): Sonner offers a much cleaner, promise-based API and doesn't require complex context wrapping for basic usage.
 
-## Deploy on Vercel
+- Performance: It is extremely lightweight and handles multiple overlapping notifications more gracefully than traditional toast libraries.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Aesthetics: Out of the box, Sonner provides a more refined, modern look that perfectly complements the "Deep Charcoal" and "Electric Blue" theme of the dashboard.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+⚙️ Getting Started
+
+Prerequisites
+
+- Node.js 18+
+
+- npm or yarn
+
+Installation
+
+1. Clone the repository:
+
+git clone https://github.com/your-username/your-repo-name.git
+
+2. Install dependencies:
+
+npm install
+
+3. Run the development server:
+
+npm run dev
+
+4. Open the app:
+
+Navigate to http://localhost:3000
